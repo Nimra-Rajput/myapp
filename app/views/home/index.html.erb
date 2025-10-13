@@ -1,0 +1,174 @@
+<nav style="background-color: darkslategray; padding: 1rem; display: flex; justify-content: space-between; align-items: center; font-family: Arial, sans-serif;">
+  <a href="/" style="color: white; font-size: 1.8rem; font-weight: bold; text-decoration: none;">MyStore</a>
+
+  <div style="display: flex; gap: 1.5rem; align-items: center;">
+    <a href="/" style="color: lightgray; text-decoration: none;">Home</a>
+    <a href="#shop" style="color: lightgray; text-decoration: none;">Shop</a>
+    <a href="#" style="color: lightgray; text-decoration: none;">About us</a>
+    <a href="#" style="color: lightgray; text-decoration: none;">Services</a>
+
+    <%= image_tag "user.svg", alt: "User Icon", style: "width: 24px; height: 24px; margin-left: 1rem;" %>
+
+    <%= link_to(cart_path, style: "position:relative; display:inline-block;") do %>
+      <%= image_tag "cart.svg", alt: "Cart Icon", style: "width: 24px; height: 24px;" %>
+      <% if @cart_items_count.to_i.positive? %>
+        <span style="position:absolute; top:-6px; right:-10px; font-size:11px; background:red; color:white; border-radius:999px; padding:2px 6px;">
+          <%= @cart_items_count %>
+        </span>
+      <% end %>
+    <% end %>
+
+    <%= link_to(
+      "Sign Out",
+      signout_path,
+      data: { turbo_method: :delete },
+      style: "background-color: red; color: white; padding: 0.5rem 1rem; border-radius: 6px; text-decoration: none;"
+    ) %>
+  </div>
+</nav>
+
+<section style="width: 100%; box-sizing: border-box; background-color: darkslategray; color: white; display: flex; align-items: center; justify-content: space-between; padding: 4rem; font-family: Arial, sans-serif;">
+  <div style="max-width: 50%;">
+    <h1 style="font-size: 3rem; margin-bottom: 1rem;">This is my store</h1>
+    <p style="color: lightgray; margin-bottom: 2rem;">
+      Donec vitae odio quis nisl dapibus malesuada. Nullam ac aliquet velit. Aliquam vulputate velit imperdiet dolor tempor tristique.
+    </p>
+    <div style="display: flex; gap: 1rem;">
+      <a href="#shop" style="border: 2px solid #008080; background:#008080; color: white; padding: 0.75rem 2rem; border-radius: 5px; text-decoration: none;">Shop Now</a>
+      <a href="#" style="border: 2px solid #008080; background:#008080; color: white; padding: 0.75rem 2rem; border-radius: 5px; text-decoration: none;">Explore</a>
+    </div>
+  </div>
+  <div style="max-width: 45%;">
+    <%= image_tag "couch.png", alt: "Modern Sofa", style: "width: 100%; border-radius: 10px; box-shadow: 0 10px 25px gray;" %>
+  </div>
+</section>
+
+<section id="shop" style="background-color: whitesmoke; padding: 6rem; font-family: Arial, sans-serif; text-align: center;">
+  <div style="max-width: 30%; display: inline-block; vertical-align: top; text-align: left; margin-right: 2%;">
+    <h2 style="font-size: 2rem; margin-bottom: 1rem;">Crafted with excellent material.</h2>
+    <p style="color: dimgray; line-height: 1.6; margin-bottom: 2rem;">
+      Donec vitae odio quis nisl dapibus malesuada. Nullam ac aliquet velit imperdiet dolor tempor tristique.
+    </p>
+    <a href="#" style="background-color: #008080; color: white; padding: 0.75rem 2rem; border-radius: 30px; text-decoration: none; font-weight: bold;">Explore</a>
+  </div>
+
+  <% @products&.each do |product| %>
+    <div style="display: inline-block; width: 20%; vertical-align: top; margin-right: 2%; margin-bottom: 2rem;">
+      <% if product.image_url.present? %>
+        <%= image_tag(
+              product.image_url,
+              alt: product.name,
+              style: "width: 100%; border-radius: 10px; margin-bottom: 1rem;"
+            ) %>
+      <% end %>
+
+      <p style="margin: 0; font-weight: bold; text-align:center;"><%= product.name %></p>
+      <p style="margin: 0; font-weight: bold; text-align:center;">$<%= product.price %></p>
+
+      <div style="margin-top: 0.8rem;">
+        <div style="display: flex; justify-content: center; gap: 10px;">
+          <%= button_to(
+                "Add to Cart",
+                line_items_path(product_id: product.id),
+                method: :post,
+                style: "background-color: #008080; color: white; padding: 0.5rem 1.2rem; border: none; border-radius: 50px; font-size: 0.9rem; cursor: pointer;"
+              ) %>
+
+          <% if defined?(policy) && policy(product).edit? %>
+            <%= link_to(
+                  "Edit",
+                  edit_product_path(product),
+                  style: "background-color: #008080; color: white; padding: 0.5rem 1.2rem; border-radius: 50px; text-decoration: none; font-size: 0.9rem;"
+                ) %>
+          <% end %>
+        </div>
+
+        <% if defined?(policy) && policy(product).destroy? %>
+          <div style="text-align: center; margin-top: 0.8rem;">
+            <%= button_to(
+                  "Delete",
+                  product_path(product),
+                  method: :delete,
+                  data: { turbo_confirm: 'Are you sure?' },
+                  style: "background-color: #008080; color: white; padding: 0.5rem 1.2rem; border: none; border-radius: 50px; font-size: 0.9rem; cursor: pointer;"
+                ) %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+
+  <% if defined?(policy) && policy(Product).create? %>
+    <%= link_to(
+          "Add New Product",
+          new_product_path,
+          style: "display:inline-block; margin-top:1rem; padding:0.6rem 1.5rem; background:#008080; color:white; border-radius:50px; text-decoration:none;"
+        ) %>
+  <% end %>
+</section>
+
+
+<section style="background-color: whitesmoke; padding: 6rem; font-family: Arial, sans-serif; display: flex; justify-content: space-between; align-items: center;">
+  <div style="max-width: 50%;">
+    <h2 style="font-size: 2rem; margin-bottom: 1rem; color: black;">Why Choose Us</h2>
+    <p style="color: dimgray; line-height: 1.6; margin-bottom: 2rem;">
+      Donec vitae odio quis nisl dapibus malesuada. Nullam ac aliquet velit imperdiet dolor tempor tristique.
+    </p>
+
+    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem;">
+      <div style="display: flex; align-items: flex-start;">
+        <div style="background: honeydew; border-radius: 50%; padding: 12px; margin-right: 12px; display: flex; justify-content: center; align-items: center;">
+          <%= image_tag "truck.svg", alt: "Shipping Icon", style: "width: 25px; height: 25px;" %>
+        </div>
+        <div>
+          <h4 style="margin: 0; font-size: 1rem; font-weight: bold; color: black;">Fast & Free Shipping</h4>
+          <p style="margin: 5px 0 0; font-size: 0.9rem; color: dimgray;">Donec vitae odio quis nisl dapibus malesuada.</p>
+        </div>
+      </div>
+
+      <div style="display: flex; align-items: flex-start;">
+        <div style="background: honeydew; border-radius: 50%; padding: 12px; margin-right: 12px; display: flex; justify-content: center; align-items: center;">
+          <%= image_tag "bag.svg", alt: "Shop Icon", style: "width: 25px; height: 25px;" %>
+        </div>
+        <div>
+          <h4 style="margin: 0; font-size: 1rem; font-weight: bold; color: black;">Easy to Shop</h4>
+          <p style="margin: 5px 0 0; font-size: 0.9rem; color: dimgray;">Aliquam vulputate velit imperdiet dolor tempor.</p>
+        </div>
+      </div>
+
+      <div style="display: flex; align-items: flex-start;">
+        <div style="background: honeydew; border-radius: 50%; padding: 12px; margin-right: 12px; display: flex; justify-content: center; align-items: center;">
+          <%= image_tag "support.svg", alt: "Support Icon", style: "width: 25px; height: 25px;" %>
+        </div>
+        <div>
+          <h4 style="margin: 0; font-size: 1rem; font-weight: bold; color: black;">24/7 Support</h4>
+          <p style="margin: 5px 0 0; font-size: 0.9rem; color: dimgray;">Nullam ac aliquet velit imperdiet dolor.</p>
+        </div>
+      </div>
+
+      <div style="display: flex; align-items: flex-start;">
+        <div style="background: honeydew; border-radius: 50%; padding: 12px; margin-right: 12px; display: flex; justify-content: center; align-items: center;">
+          <%= image_tag "return.svg", alt: "Return Icon", style: "width: 25px; height: 25px;" %>
+        </div>
+        <div>
+          <h4 style="margin: 0; font-size: 1rem; font-weight: bold; color: black;">Hassle Free Returns</h4>
+          <p style="margin: 5px 0 0; font-size: 0.9rem; color: dimgray;">Aliquam vulputate velit imperdiet dolor tempor.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="max-width: 45%; position: relative;">
+    <%= image_tag "why-choose-us-img.jpg", alt: "Modern Interior", style: "width: 100%; border-radius: 15px; position: relative; z-index: 2;" %>
+  </div>
+</section>
+
+<footer style="background-color: whitesmoke; text-align: center; padding: 2rem; font-family: Arial, sans-serif; font-size: 0.9rem; color: dimgray;">
+  <h2 style="margin: 0 0 0.5rem 0; color: darkslategray;">Myshop</h2>
+  <p style="margin: 0.5rem 0;">&copy; 2025 Furni. All Rights Reserved.</p>
+  <p style="margin: 0.5rem 0;">Designed with care. Built to last.</p>
+  <div style="margin-top: 0.5rem;">
+    <a href="#" style="margin: 0 1rem; color: black; text-decoration: none;">Terms</a>
+    <a href="#" style="margin: 0 1rem; color: black; text-decoration: none;">Privacy</a>
+  </div>
+</footer>

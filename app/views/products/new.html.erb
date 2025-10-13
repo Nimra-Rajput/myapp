@@ -1,0 +1,36 @@
+<div style="background:#f7f9fa;min-height:100vh;padding:60px 20px 40px 20px;display:flex;flex-direction:column;align-items:center;font-family:Arial, sans-serif;">
+
+  <h2 style="font-size:1.8rem;margin-bottom:1.5rem;color:#0f172a;text-align:center;">
+    Add New Product
+  </h2>
+
+  <%= form_with(model: @product, local: true, style:"width:100%;max-width:450px;background:#fff;padding:2rem 2.5rem;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,0.08);") do |f| %>
+
+    <div style="margin-bottom:1.2rem;">
+      <%= f.label :name, "Product Name", style:'display:block;font-weight:bold;margin-bottom:0.4rem;color:#333;' %>
+      <%= f.text_field :name, placeholder:"Enter product name",
+            style:"width:100%;padding:0.6rem 0.8rem;border-radius:8px;border:1px solid #ccc;outline:none;font-size:0.95rem;box-sizing:border-box;" %>
+    </div>
+
+    <div style="margin-bottom:1.2rem;">
+      <%= f.label :price, "Price ($)", style:'display:block;font-weight:bold;margin-bottom:0.4rem;color:#333;' %>
+      <%= f.number_field :price, step:0.01, placeholder:"Enter price",
+            style:"width:100%;padding:0.6rem 0.8rem;border-radius:8px;border:1px solid #ccc;outline:none;font-size:0.95rem;box-sizing:border-box;" %>
+    </div>
+
+    <div style="margin-bottom:1.2rem;">
+      <%= f.label :image_url, "Image URL", style:'display:block;font-weight:bold;margin-bottom:0.4rem;color:#333;' %>
+      <%= f.text_field :image_url, placeholder:"Paste image URL",
+            style:"width:100%;padding:0.6rem 0.8rem;border-radius:8px;border:1px solid #ccc;outline:none;font-size:0.95rem;box-sizing:border-box;" %>
+    </div>
+
+    <div style="display:flex;justify-content:center;gap:14px;margin-top:1.5rem;">
+      <%= f.submit "Create Product",
+            style:"background-color:#008080;color:#fff;padding:0.7rem 1.8rem;border:none;border-radius:8px;font-weight:bold;cursor:pointer;" %>
+
+      <%= link_to 'Cancel', root_path,
+            style:"background-color:#e5e7eb;color:#374151;padding:0.7rem 1.8rem;border:none;border-radius:8px;text-decoration:none;font-weight:bold;cursor:pointer;" %>
+    </div>
+
+  <% end %>
+</div>

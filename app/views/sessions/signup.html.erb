@@ -1,0 +1,41 @@
+<div style="min-height:100vh;background:#f7f9fc;display:flex;align-items:center;justify-content:center;padding:20px;">
+  <div style="width:100%;max-width:340px;background:#fff;border:1px solid #eef0f4;border-radius:10px;box-shadow:0 8px 24px rgba(17,24,39,.06);padding:22px;box-sizing:border-box;">
+    <h1 style="margin:0 0 6px;font-size:24px;line-height:1.25;color:#0f172a;text-align:center;font-weight:700;">
+      Sign Up
+    </h1>
+    <p style="margin:0 0 16px;font-size:12.5px;color:#64748b;text-align:center;">
+      Create your account to get started
+    </p>
+
+    <% if flash[:alert] %>
+      <div style="margin:0 0 12px;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;padding:8px 10px;border-radius:8px;font-size:12px;">
+        <%= flash[:alert] %>
+      </div>
+    <% end %>
+
+    <%= form_with model: @user, url: signup_path, method: :post, local: true do |f| %>
+
+      <!-- Email -->
+      <%= f.email_field :email, required: true, autofocus: true, placeholder: "Email Address", value: "",
+        style: "width:100%;height:40px;margin:0 0 12px;padding:8px 12px;border:1px solid #e5e7eb;border-radius:8px;background:#fff;color:#0f172a;outline:none;font-size:14px;box-sizing:border-box;", autocomplete: "email" %>
+
+      <!-- Password -->
+      <%= f.password_field :password, required: true, minlength: 6, placeholder: "Password", value: "",
+        style: 'width:100%;height:40px;margin:0 0 12px;padding:8px 12px;border:1px solid #e5e7eb;border-radius:8px;background:#fff;color:#0f172a;outline:none;font-size:14px;box-sizing:border-box;', autocomplete: "new-password" %>
+
+      <!-- Confirm Password -->
+      <%= f.password_field :password_confirmation, required: true, placeholder: "Confirm Password", value: "",
+        style: 'width:100%;height:40px;margin:0 0 16px;padding:8px 12px;border:1px solid #e5e7eb;border-radius:8px;background:#fff;color:#0f172a;outline:none;font-size:14px;box-sizing:border-box;', autocomplete: "new-password" %>
+
+      <!-- Submit -->
+      <%= f.submit "Create Account",
+        style: 'width:100%;height:42px;border:0;border-radius:8px;background:teal;color:#fff;font-weight:600;font-size:14px;cursor:pointer;box-sizing:border-box;margin-bottom:12px;' %>
+
+    <% end %>
+
+    <p style="margin:12px 0 0;text-align:center;font-size:12.5px;color:#64748b;">
+      Already have an account?
+      <%= link_to "Sign In", signin_path, style: 'color:#3b82f6;text-decoration:none;font-weight:600;' %>
+    </p>
+  </div>
+</div>
