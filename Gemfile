@@ -70,4 +70,4 @@ end
 
 gem "pundit", "~> 2.5"
 
-gem "stripe", "~> 16.0"
+gem "stripe", "~> 17.1"
